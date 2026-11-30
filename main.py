@@ -36,7 +36,7 @@ async def enviar_mensagem_whatsapp(destinatario: str, texto: str):
         print(f"[Envio Meta] Status: {resp.status_code} | Resposta: {resp.text}")
 
 
-# ROTA DE TESTE RÁPIDO 
+# rota de teste 
 @app.post("/testar")
 async def testar_agente(payload: MensagemTeste):
     resposta = responder_cliente(texto=payload.mensagem)
@@ -46,7 +46,7 @@ async def testar_agente(payload: MensagemTeste):
     }
 
 
-# VERIFICAÇÃO DO WEBHOOK 
+# verificação do webhook 
 @app.get("/webhook")
 async def verificar_webhook(
     hub_mode: str = Query(None, alias="hub.mode"),
@@ -58,7 +58,7 @@ async def verificar_webhook(
     raise HTTPException(status_code=403, detail="Token de verificação inválido.")
 
 
-# RECEBIMENTO E RESPOSTA REAL 
+# recebimento e resposta real
 @app.post("/webhook")
 async def receber_mensagem(request: Request):
     body = await request.json()
